@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beaver Computing Challenge (BCC) Mastery &amp; Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">BCC 7–10</span>
+        <h1>Beaver Computing Challenge &middot; Study Guide &amp; Mastery Quiz</h1>
+      </div>
+      <div class="topbar-stats">
+        <div class="stat-item" title="Current streak of solved questions">
+          <span class="stat-label">Streak:</span>
+          <span class="stat-value" id="streakCount">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Stage Score:</span>
+          <span class="stat-value" id="stageScore">0 / 100</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="stepper-bar" aria-label="Main Menu">
+    <div class="stepper-inner stage-tabs">
+      <button class="stage-tab" data-view="guide" id="guideTabBtn">
+        <span class="step-node step-node-guide"></span>
+        <span class="step-title">Study Guide</span>
+        <span class="step-sub">Core Concepts &amp; Tricks</span>
+      </button>
+      <button class="stage-tab active" data-stage="1">
+        <span class="step-node"></span>
+        <span class="step-title">Stage 1: Very Easy</span>
+        <span class="step-sub">Part A Basics &middot; <span id="miniProg1">0/100</span></span>
+      </button>
+      <button class="stage-tab" data-stage="2">
+        <span class="step-node"></span>
+        <span class="step-title">Stage 2: Easy</span>
+        <span class="step-sub">7/8 &amp; 9/10 Bridge &middot; <span id="miniProg2">0/100</span></span>
+      </button>
+      <button class="stage-tab" data-stage="3">
+        <span class="step-node"></span>
+        <span class="step-title">Stage 3: Medium</span>
+        <span class="step-sub">Part B Mastery &middot; <span id="miniProg3">0/100</span></span>
+      </button>
+      <button class="stage-tab" data-stage="4">
+        <span class="step-node"></span>
+        <span class="step-title">Stage 4: Hard</span>
+        <span class="step-sub">Part C Challenge &middot; <span id="miniProg4">0/100</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <!-- STUDY GUIDE VIEW -->
+    <div class="content-container hidden" id="studyGuideView">
+      <div class="guide-header">
+        <h2>BCC Study Guide: Essential Computational Thinking Patterns</h2>
+        <p class="guide-intro">
+          Built from past CEMC Beaver Computing Challenge contests (Grades 7–8 and Grades 9–10).
+          Master these core ideas and nuances before tackling Stages 1–4.
+        </p>
+      </div>
+
+      <div class="guide-grid" id="studyGuideContent"></div>
+
+      <div class="guide-cta">
+        <button class="btn btn-primary" id="startStage1Btn">Start Stage 1 Quiz →</button>
+      </div>
+    </div>
+
+    <!-- QUIZ VIEW -->
+    <div class="content-container" id="quizView">
+      <section class="controls-bar">
+        <div class="filter-group">
+          <label for="topicFilter">Topic:</label>
+          <select id="topicFilter">
+            <option value="ALL">All Topics</option>
+            <option value="Binary & Encodings">Binary &amp; Encodings</option>
+            <option value="Algorithms & Tracing">Algorithms &amp; Tracing</option>
+            <option value="Graphs & Networks">Graphs &amp; Networks</option>
+            <option value="Sorting, Search & Stacks">Sorting, Search &amp; Stacks</option>
+            <option value="Logic, Gates & Invariants">Logic, Gates &amp; Invariants</option>
+          </select>
+
+          <label class="toggle-label">
+            <input type="checkbox" id="missedOnlyToggle" />
+            <span>Missed Only</span>
+          </label>
+        </div>
+
+        <div class="action-group">
+          <button class="btn btn-ghost" id="toggleMapBtn">Question Map</button>
+          <button class="btn btn-ghost btn-danger" id="resetStageBtn">Reset Stage</button>
+        </div>
+      </section>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+
+      <section class="question-map hidden" id="questionMapPanel">
+        <div class="map-header">
+          <h3>Stage Questions</h3>
+          <div class="map-legend">
+            <span class="legend-item"><i class="dot dot-correct"></i> Correct</span>
+            <span class="legend-item"><i class="dot dot-wrong"></i> Missed</span>
+            <span class="legend-item"><i class="dot dot-revealed"></i> Shown</span>
+            <span class="legend-item"><i class="dot dot-unseen"></i> Unanswered</span>
+          </div>
+        </div>
+        <div class="map-grid" id="mapGrid"></div>
+      </section>
+
+      <section class="quiz-form" id="quizCard">
+        <div class="card-meta">
+          <div class="meta-left">
+            <h2 class="q-number" id="qNumber">Question 1 of 100</h2>
+            <span class="tag tag-topic" id="qTopic">Topic</span>
+            <span class="tag tag-grade" id="qGrade">Grade 7–8</span>
+          </div>
+          <span class="q-status-badge" id="qStatusBadge"></span>
+        </div>
+
+        <div class="question-body" id="questionBody"></div>
+        <div class="question-diagram hidden" id="questionDiagram"></div>
+
+        <div class="options-list" id="optionsList" role="radiogroup" aria-label="Answer choices"></div>
+
+        <div class="feedback-banner hidden" id="feedbackBanner"></div>
+
+        <div class="explanation-box hidden" id="explanationBox">
+          <div class="explanation-title">Step-by-Step Reasoning</div>
+          <div class="explanation-content" id="explanationContent"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="form-action-strip" id="quizActionStrip">
+      <div class="action-strip-inner">
+        <div class="help-actions">
+          <button class="btn btn-secondary hidden" id="retryBtn">↺ Retry</button>
+          <button class="btn btn-outline" id="showAnswerBtn">Show Answer</button>
+          <button class="btn btn-outline" id="showExplanationBtn">Show Explanation</button>
+        </div>
+        <div class="nav-actions">
+          <button class="btn btn-ghost" id="prevBtn">← Previous</button>
+          <button class="btn btn-primary" id="nextBtn">Next Question →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>CEMC Beaver Computing Challenge Practice &middot; Study Guide + 400 Verified Questions</span>
+      <span>Shortcuts: <strong>A–D</strong> Answer &middot; <strong>N</strong> Next &middot; <strong>P</strong> Previous</span>
+    </div>
+  </footer>
+
+  <script>
+    window.BEAVER_STAGES = {};
+  </script>
+  <script src="data/study_guide.js?v=1"></script>
+  <script src="data/stage1.js?v=1"></script>
+  <script src="data/stage2.js?v=1"></script>
+  <script src="data/stage3.js?v=1"></script>
+  <script src="data/stage4.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
