@@ -62,16 +62,76 @@
 
   function renderStudyGuide() {
     const sections = window.BEAVER_STUDY_GUIDE || [];
-    els.studyGuideContent.innerHTML = sections
-      .map(
-        (sec) => `
-      <article class="guide-card">
-        <h3>${sec.title}</h3>
-        ${sec.body}
-        ${sec.tip ? `<div class="guide-tip"><strong>BCC Nuance:</strong> ${sec.tip}</div>` : ""}
-      </article>`
-      )
-      .join("");
+
+    // Group by chapter
+    const chapters = {};
+    const chapterOrder = [];
+    sections.forEach(sec => {
+      const ch = sec.chapter || 0;
+      if (!chapters[ch]) { chapters[ch] = []; chapterOrder.push(ch); }
+      chapters[ch].push(sec);
+    });
+
+    const chapterNames = {
+      1: "Binary & Number Systems",
+      2: "Data Structures",
+      3: "Algorithms",
+      4: "Graphs & Networks",
+      5: "Logic & Boolean Algebra",
+      6: "Cryptography & Encoding",
+      7: "CS Fundamentals",
+      8: "Combinatorics & Counting",
+      9: "Sequences & Patterns",
+      10: "Programming Concepts"
+    };
+
+    const levelMeta = {
+      beginner:     { label: "Beginner",     cls: "level-beginner" },
+      intermediate: { label: "Intermediate", cls: "level-intermediate" },
+      advanced:     { label: "Advanced",     cls: "level-advanced" }
+    };
+
+    function renderSelfCheck(checks) {
+      if (!checks || checks.length === 0) return "";
+      return `<div class="self-check">
+        <div class="self-check-title">✏️ Quick Self-Check</div>
+        ${checks.map((c, i) => `
+          <div class="self-check-item">
+            <div class="sc-question" onclick="this.nextElementSibling.classList.toggle('visible')">
+              <span class="sc-num">${i + 1}.</span> ${c.q}
+              <span class="sc-hint">▼ Show Answer</span>
+            </div>
+            <div class="sc-answer">${c.a}</div>
+          </div>`).join("")}
+      </div>`;
+    }
+
+    els.studyGuideContent.innerHTML = chapterOrder.map(ch => {
+      const cards = chapters[ch];
+      const name = chapterNames[ch] || `Chapter ${ch}`;
+      return `
+        <div class="chapter-block">
+          <div class="chapter-heading">
+            <span class="chapter-num">Chapter ${ch}</span>
+            <span class="chapter-name">${name}</span>
+          </div>
+          <div class="chapter-cards">
+            ${cards.map(sec => {
+              const lm = levelMeta[sec.level] || { label: sec.level, cls: "" };
+              return `
+              <article class="guide-card guide-card-new">
+                <div class="card-header-row">
+                  <h3>${sec.title}</h3>
+                  <span class="level-badge ${lm.cls}">${lm.label}</span>
+                </div>
+                ${sec.body}
+                ${sec.tip ? `<div class="guide-tip"><strong>🏆 BCC Contest Tip:</strong> ${sec.tip}</div>` : ""}
+                ${renderSelfCheck(sec.selfCheck)}
+              </article>`;
+            }).join("")}
+          </div>
+        </div>`;
+    }).join("");
   }
 
   function getStageQuestions(stage = state.stage) {
