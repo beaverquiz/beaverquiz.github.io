@@ -2,7 +2,7 @@
 
 An interactive **Study Guide** and **4-Stage Practice Quiz (400 verified questions)** for the **University of Waterloo Beaver Computing Challenge (Grades 7–8 and Grades 9–10)**.
 
-**Live Site:** https://beaverquizz.github.io
+**Live Site:** https://beaverquiz.github.io
 
 ## Structure
 
